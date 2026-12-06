@@ -1,0 +1,18 @@
+# Render üzerinde ücretsiz web servisi olarak yayınlamak için (https://render.com → New → Blueprint).
+# Ücretsiz serviste disk kalıcı değildir: sunucu her yeniden başladığında örnek veri baştan üretilir.
+services:
+  - type: web
+    name: pdks-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /giris
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TZ
+        value: Europe/Istanbul
+      - key: PDKS_VERITABANI
+        value: /tmp/pdks-demo.db

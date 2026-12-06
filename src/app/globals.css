@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Program her zaman açık temada çalışır; "dark:" sınıfları yalnızca .dark varsa devreye girer (hiç kullanılmaz). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Mesai Kartı" tasarım sistemi (DESIGN-SYSTEM.md).
+ * Tailwind'in blue ve slate paletleri bu sistemin damga moru ve mürekkep/çizgi tonlarıyla değiştirilir;
+ * böylece ekranlardaki bg-blue-600, border-slate-300 gibi sınıflar da aynı dili konuşur.
+ */
+:root {
+  --kagit: #f3f5f8;
+  --yuzey: #ffffff;
+  --murekkep: #18202e;
+  --cizgi: #d9dee7;
+  --cizgi-koyu: #b8c0cd;
+  --soluk: #5e6878;
+  --damga: #5a3fc0;
+  --damga-koyu: #4930a8;
+  --damga-acik: #eeeafb;
+
+  /* Ücret kategorileri: ekran, gün çizgisi ve baskıda aynı */
+  --k-normal: #18202e;
+  --k-normal-acik: #e6e9ef;
+  --k-m50: #c27a12;
+  --k-m50-acik: #fcf1de;
+  --k-m100: #b3263e;
+  --k-m100-acik: #fbe7ea;
+  --k-tatil: #0e7c76;
+  --k-tatil-acik: #ddf2f0;
+  --k-izin: #3366cc;
+  --k-izin-acik: #e3ecfb;
+  --k-devamsiz: #c4321c;
+  --k-devamsiz-acik: #fbe6e2;
+  --k-uyari: #9a6a00;
+  --k-uyari-acik: #fff4d6;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--kagit);
+  --color-foreground: var(--murekkep);
+  --color-kagit: var(--kagit);
+  --color-yuzey: var(--yuzey);
+  --color-murekkep: var(--murekkep);
+  --color-cizgi: var(--cizgi);
+  --color-cizgi-koyu: var(--cizgi-koyu);
+  --color-soluk: var(--soluk);
+  --color-damga: var(--damga);
+  --color-damga-koyu: var(--damga-koyu);
+  --color-damga-acik: var(--damga-acik);
+  --color-k-normal: var(--k-normal);
+  --color-k-normal-acik: var(--k-normal-acik);
+  --color-k-m50: var(--k-m50);
+  --color-k-m50-acik: var(--k-m50-acik);
+  --color-k-m100: var(--k-m100);
+  --color-k-m100-acik: var(--k-m100-acik);
+  --color-k-tatil: var(--k-tatil);
+  --color-k-tatil-acik: var(--k-tatil-acik);
+  --color-k-izin: var(--k-izin);
+  --color-k-izin-acik: var(--k-izin-acik);
+  --color-k-devamsiz: var(--k-devamsiz);
+  --color-k-devamsiz-acik: var(--k-devamsiz-acik);
+  --color-k-uyari: var(--k-uyari);
+  --color-k-uyari-acik: var(--k-uyari-acik);
+
+  --font-sans: "Barlow", "Segoe UI", Arial, sans-serif;
+  --font-dar: "Barlow Semi Condensed", "Barlow", "Segoe UI", Arial, sans-serif;
+}
+
+@theme {
+  /* Damga moru (eski mavi sınıfların yerine) */
+  --color-blue-50: #f4f1fd;
+  --color-blue-100: #eeeafb;
+  --color-blue-200: #dcd3f7;
+  --color-blue-300: #bfb0ef;
+  --color-blue-400: #9b85e2;
+  --color-blue-500: #7559d3;
+  --color-blue-600: #5a3fc0;
+  --color-blue-700: #4930a8;
+  --color-blue-800: #3b2789;
+  --color-blue-900: #2e1f6a;
+
+  /* Mürekkep ve çizgi tonları (eski slate sınıflarının yerine) */
+  --color-slate-50: #f3f5f8;
+  --color-slate-100: #eceff4;
+  --color-slate-200: #e3e7ee;
+  --color-slate-300: #d9dee7;
+  --color-slate-400: #b8c0cd;
+  --color-slate-500: #7a8494;
+  --color-slate-600: #5e6878;
+  --color-slate-700: #3e4757;
+  --color-slate-800: #2a3240;
+  --color-slate-900: #18202e;
+
+  --radius-panel: 6px;
+}
+
+body {
+  background: var(--kagit);
+  color: var(--murekkep);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Rakamlar hep sabit genişlikli; sütunlar hizalı kalsın */
+.rakam {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-dar);
+}
+
+/* Gün çizgisindeki öğle molası taraması */
+.mola-tarama {
+  background: repeating-linear-gradient(45deg, transparent 0 3px, var(--cizgi) 3px 6px);
+}
+
+/* Sayfa yüklenirken üstteki ince çubuk (GezinmeCubugu) */
+.gezinme-cubugu {
+  animation: gezinme 1.1s ease-in-out infinite;
+}
+@keyframes gezinme {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Başarı bildirimi aşağıdan kayarak gelir (BasariBildirimi) */
+.bildirim-gir {
+  animation: bildirim-gir 0.2s ease-out;
+}
+@keyframes bildirim-gir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--damga);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    font-size: 10px;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 8mm 8mm 10mm;
+    /* Çok sayfalı raporlarda sayfa numarası (Chrome/Edge 131+) */
+    @bottom-right {
+      content: "Sayfa " counter(page) " / " counter(pages);
+      font-size: 8px;
+      color: #5b6577;
+    }
+  }
+  /* Pusula: A4 dikey, sayfada iki pusula */
+  @page pusula {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+  .pusula {
+    page: pusula;
+    break-inside: avoid;
+  }
+  /* BaskiOlcegi yazdırmadan önce ayarlar */
+  .baski-olcekli {
+    zoom: var(--baski-olcek, 1);
+  }
+  /* Kategori renkleri baskıda da çıksın */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
