@@ -9,15 +9,17 @@ Program, sohbet ederek çalışan bir kodlama asistanıyla (Claude Code) gelişt
 - [belgeler/CLAUDE.md](belgeler/CLAUDE.md): kullanıcıyla çalışma biçimi, sunucuyu çalıştırma, tarayıcıda test, değişiklik sonrası kontrol listesi
 - [belgeler/AGENTS.md](belgeler/AGENTS.md): projenin yapısı, kodlama kuralları, test beklentisi, güvenlik kuralları
 
-`CLAUDE.md` dosyasından örnekler ve amaçları:
+Bu iki dosya birlikte bir **sistem talimatı** gibi çalışır. Kullanılan teknikler ve dosyalardaki karşılıkları:
 
-| Talimat | Amaç |
-|---|---|
-| "**Faz 1 birebir karşılıktır.** 'Daha iyi olur' diye DigiAccess'ten farklı davranış eklemeyin; fikirleri not edip sonraki faz için önerin." | Asistanın kapsam dışına çıkıp istenmeyen özellik eklemesini önlemek |
-| "**Bilgi istemeyin, bulun.** […] DigiAccess'in nasıl davrandığını oradaki dosyalardan […] çıkarın. Yalnızca gerçekten kullanıcının vereceği bir karar varsa sorun." | Tahmin yerine eski programın kendi verisine dayanan kod |
-| "**Dürüst raporlayın.** Neyi test ettiğinizi, neyi edemediğinizi açıkça söyleyin. 'Çalışıyor' demeden önce gerçekten deneyin." | Denenmemiş kodun "bitti" diye sunulmasını engellemek |
-| "**Türkçe** yazın […] Kullanıcı yazılımcı değil, işletme sahibidir." | Açıklamaların kullanıcının anlayacağı dilde olması |
-| "Formları gerçekten gönderin, sonucu `?mesaj=` / `?hata=` ve veritabanında doğrulayın." | Arayüz testinin gerçekten yapılması |
+| Teknik | Talimat (alıntı) | Amaç |
+|---|---|---|
+| Rol ve dil | "**Türkçe** yazın; teknik terimleri gerektiği kadar kullanın, sade anlatın. Kullanıcı yazılımcı değil, işletme sahibidir." | Açıklamaların kullanıcının anlayacağı dilde olması |
+| Kapsam sınırı | "**Faz 1 birebir karşılıktır.** 'Daha iyi olur' diye DigiAccess'ten farklı davranış eklemeyin; fikirleri not edip sonraki faz için önerin." | Asistanın kapsam dışına çıkıp istenmeyen özellik eklemesini önlemek |
+| Kanıta dayalı çalışma | "**Bilgi istemeyin, bulun.** […] DigiAccess'in nasıl davrandığını oradaki dosyalardan […] çıkarın. Yalnızca gerçekten kullanıcının vereceği bir karar varsa sorun." | Tahmin yerine eski programın kendi verisine dayanan kod |
+| Doğrulama döngüsü | "'Sayfa açılıyor' yeterli değildir. […] Formu gerçekten gönderin […] ve sonucu veritabanında doğrulayın." · "'Çalışıyor' demeden önce gerçekten deneyin." | Denenmemiş kodun "bitti" diye sunulmasını engellemek |
+| Kabul ölçütü | Her değişiklikten sonra: `npx tsc --noEmit`, `npx eslint src --max-warnings=0`, `npm test`, `npm run build` | "Bitti"nin ölçülebilir tanımı |
+| Güvenlik kısıtı | "Kullanıcı şifrelerini, ajan anahtarlarını, DigiAccess şifresini koda, belgeye, commit'e veya sohbete yazmayın." | Gizli bilgilerin kod ve kayıtlara sızmasını önlemek |
+| Dürüst raporlama | "**Dürüst raporlayın.** Neyi test ettiğinizi, neyi edemediğinizi açıkça söyleyin." | Denenemeyen şeylerin gizlenmemesi |
 
 ## 2. Sonucu iyileştirmek için yapılanlar
 
@@ -31,7 +33,26 @@ Program, sohbet ederek çalışan bir kodlama asistanıyla (Claude Code) gelişt
 
 > PDKS projesini baz alarak, örnek verilerle, başka bir depoda herkese açık bir proje oluşturalım ve yayına alalım. Mali İşler tarafı olmayacak.
 
-Asistanın (Claude) bu isteği uygularken verdiği kararlar:
+Bu kısa istek, ilk bakışta açık görünse de birkaç soruyu boş bırakıyordu: örnek veri nereden gelecek, herkese açık bir sitede hangi işlemler kapalı olmalı, özgün depodaki gerçek kişi bilgileri ne olacak, program nerede barındırılacak. Bu yüzden istek, yapay zekâya yazdırılan yapılandırılmış bir prompt'a çevrildi:
+
+**Bağlam.** PDKS, özel bir depoda gerçek personel ve maaş verisiyle çalışıyor. Ders için herkesin açıp deneyebileceği bir sürüm gerekiyor.
+
+**Görev.** PDKS bölümünü ayrı, herkese açık bir depoya çıkar ve canlı bir adreste yayına al.
+
+**Gereksinimler.**
+1. Mali İşler'i ekran, sorgu ve veritabanı tablosu düzeyinde çıkar; PDKS ekranlarının tamamı kalsın.
+2. Kurgusal bir firma ve personelle örnek veri üret. Veri açılış gününe göre üretilsin ki demo eskimesin.
+3. Giriş sayfasında demo hesabı ve tek tıkla giriş olsun; ziyaretçi veriyi ilk hâline döndürebilsin.
+4. Herkese açık olduğu için hesabı ve sunucuyu etkileyen işlemleri kapat: kullanıcı yönetimi, yedekten geri yükleme, dışarıdan veri aktarımı, cihaz bağlantısı.
+5. Kodda, testlerde ve belgelerde geçen gerçek kişi adlarını, kimlik numaralarını ve ağ adreslerini ayıkla.
+
+**Kısıtlar.** Özgün depoya dokunma. Gerçek veri kullanma. Ücretsiz bir barındırma servisi seç. Derleme dış adreslere bağlı kalmasın.
+
+**Doğrulama.** Tip denetimi, birim testleri ve derleme hatasız olmalı. Tarayıcıda giriş, bütün sayfalar, bordro, Excel'e aktarma, kapalı işlemlerin reddi ve veriyi sıfırlama denenmeli. Denenemeyenler ayrıca yazılmalı.
+
+**Çıktı.** Açık depo, canlı adres, README ve bu günlük.
+
+Bu prompt'a göre verilen kararlar:
 
 | Konu | Karar |
 |---|---|
