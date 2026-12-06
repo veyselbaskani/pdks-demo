@@ -12,14 +12,22 @@ export function veritabaniYolu(): string {
 }
 
 function goc(db: DB) {
-  const surum = db.pragma("user_version", { simple: true }) as number;
-  for (let i = surum; i < GOCLER.length; i++) {
-    db.transaction(() => {
-      db.exec(GOCLER[i]);
-      db.pragma(`user_version = ${i + 1}`);
-    })();
+  // Her göç, sürümü kilit altında yeniden okuyarak uygulanır: aynı dosyayı aynı anda açan iki süreç aynı göçü iki kez çalıştıramaz
+  let ilkKurulum = false;
+  for (;;) {
+    const bitti = db
+      .transaction(() => {
+        const surum = db.pragma("user_version", { simple: true }) as number;
+        if (surum >= GOCLER.length) return true;
+        db.exec(GOCLER[surum]);
+        db.pragma(`user_version = ${surum + 1}`);
+        if (surum === 0) ilkKurulum = true;
+        return false;
+      })
+      .immediate();
+    if (bitti) break;
   }
-  if (surum === 0) ilkVeriler(db);
+  if (ilkKurulum) ilkVeriler(db);
 }
 
 /** İlk kurulumda DigiAccess'in varsayılan tanımları (DigiAccess'ten aktarım yapılırsa üzerine yazılır) */

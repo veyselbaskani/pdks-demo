@@ -51,3 +51,12 @@ Yayın öncesinde yapılanlar:
 - Başsız tarayıcıda 17 kontrol: giriş, yanlış şifrenin reddi, menüdeki 49 sayfanın açılması, bordro ve personel listesinde örnek verinin görünmesi, Excel'e aktarma, demoda kapalı işlemlerin reddi, kayıt ekleme, veriyi sıfırlama, telefon genişliği, tarayıcı konsolu.
 
 Denenemeyenler: gerçek parmak izi cihazı (demoda yok); Chrome dışındaki tarayıcılar; barındırma servisindeki davranış yayından sonra ayrıca denenir.
+
+## 5. Yayın sırasında bulunanlar
+
+İlk iki yayın denemesi barındırma servisinde başarısız oldu; ikisi de yerel denemede görünmeyen farklardan kaynaklandı:
+
+| Hata | Neden | Düzeltme |
+|---|---|---|
+| Derleme, Tailwind eklentisini bulamadı | Servis üretim kipinde yalnızca çalışma paketlerini kuruyor; derleme paketleri kurulmuyordu | Kurulum komutu `npm ci --include=dev` yapıldı |
+| "table ayar already exists" | Servis derlemede sayfaları 47 işçiyle aynı anda üretiyor; demo için eklenen satır veritabanını derleme sırasında açtırdığı için işçiler aynı tabloları aynı anda kurmaya çalıştı (yerelde tek işçi vardı) | Sayfa artık yalnızca istek geldiğinde veritabanına dokunuyor; ayrıca tablo kurulumu kilit altına alındı ve 12 sürecin aynı anda açtığı boş veritabanıyla denendi |

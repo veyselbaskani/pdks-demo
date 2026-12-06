@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { GezinmeCubugu } from "@/components/GezinmeCubugu";
 import { DemoSeridi } from "@/components/DemoSeridi";
@@ -10,6 +11,8 @@ import { yillariHazirla } from "@/lib/veri/plan";
 import { firmaAdi } from "@/lib/veri/tanimlar";
 
 export default async function UygulamaLayout({ children }: LayoutProps<"/">) {
+  // Derleme sırasında veritabanına dokunulmasın: sayfa yalnızca istek geldiğinde üretilir
+  await connection();
   // Demo: veritabanı boşsa örnek veriyi yazar, sunucu açık kaldıkça geçen günleri tamamlar
   demoHazirla();
   const k = await yetki();
