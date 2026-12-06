@@ -6,6 +6,10 @@ Bir işletmede kullanılan personel devam kontrol, puantaj ve bordro programın�
 
 ## Demoyu denemek
 
+**Canlı adres:** https://pdks-demo.onrender.com
+
+Site ücretsiz bir serviste durduğu için bir süre kullanılmadıysa ilk açılış yaklaşık bir dakika sürebilir.
+
 Giriş sayfasındaki **Demo hesabıyla gir** düğmesine basın (kullanıcı adı `demo`, şifre `demo2026`).
 
 - Kişiler, firma ve bütün kayıtlar kurgusaldır.

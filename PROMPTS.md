@@ -48,15 +48,16 @@ Asistanın (Claude) bu isteği uygularken verdiği kararlar:
 Yayın öncesinde yapılanlar:
 
 - Tip denetimi ve derleme hatasız; 91 birim testi geçti (eski programın veritabanını isteyen bir test, veritabanı olmadığı için atlandı).
-- Başsız tarayıcıda 17 kontrol: giriş, yanlış şifrenin reddi, menüdeki 49 sayfanın açılması, bordro ve personel listesinde örnek verinin görünmesi, Excel'e aktarma, demoda kapalı işlemlerin reddi, kayıt ekleme, veriyi sıfırlama, telefon genişliği, tarayıcı konsolu.
+- Başsız tarayıcıda 19 kontrol: giriş, çıkış, yanlış şifrenin reddi, menüdeki 49 sayfanın açılması, bordro ve personel listesinde örnek verinin görünmesi, Excel'e aktarma, demoda kapalı işlemlerin reddi, kayıt ekleme, veriyi sıfırlama, telefon genişliği, tarayıcı konsolu.
 
 Denenemeyenler: gerçek parmak izi cihazı (demoda yok); Chrome dışındaki tarayıcılar; barındırma servisindeki davranış yayından sonra ayrıca denenir.
 
 ## 5. Yayın sırasında bulunanlar
 
-İlk iki yayın denemesi barındırma servisinde başarısız oldu; ikisi de yerel denemede görünmeyen farklardan kaynaklandı:
+İlk iki yayın denemesi barındırma servisinde başarısız oldu, yayından sonra da bir hata bulundu; üçü de yerel denemede görünmeyen farklardan kaynaklandı:
 
 | Hata | Neden | Düzeltme |
 |---|---|---|
 | Derleme, Tailwind eklentisini bulamadı | Servis üretim kipinde yalnızca çalışma paketlerini kuruyor; derleme paketleri kurulmuyordu | Kurulum komutu `npm ci --include=dev` yapıldı |
 | "table ayar already exists" | Servis derlemede sayfaları 47 işçiyle aynı anda üretiyor; demo için eklenen satır veritabanını derleme sırasında açtırdığı için işçiler aynı tabloları aynı anda kurmaya çalıştı (yerelde tek işçi vardı) | Sayfa artık yalnızca istek geldiğinde veritabanına dokunuyor; ayrıca tablo kurulumu kilit altına alındı ve 12 sürecin aynı anda açtığı boş veritabanıyla denendi |
+| Çıkış düğmesi hata sayfasına götürdü | Çıkıştan sonraki yönlendirme tam adresle kuruluyordu; serviste bu adres sunucunun iç adresi (`0.0.0.0`) çıkıyor. Kullanıcı canlı sitede fark etti; denemelerde çıkış adımı yoktu | Yönlendirme göreli adrese çevrildi; tarayıcı denemelerine çıkış adımları eklendi |

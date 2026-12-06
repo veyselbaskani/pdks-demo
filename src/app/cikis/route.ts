@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { oturumKapat } from "@/lib/auth";
 
-export async function POST(request: Request) {
+export async function POST() {
   await oturumKapat();
-  return NextResponse.redirect(new URL("/giris", request.url), 303);
+  // Göreli adrese yönlendirilir: barındırma servisinde istek adresi sunucunun iç adresi (0.0.0.0) olduğu için
+  // tam adres kurulursa tarayıcı ulaşamayacağı bir yere gönderilir
+  return new NextResponse(null, { status: 303, headers: { Location: "/giris" } });
 }
